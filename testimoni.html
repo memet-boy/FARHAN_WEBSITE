@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimoni - Farhan Fauzi Amir Balfas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      line-height: 1.6;
+      animation: fadeIn 1s;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .bg-slideshow {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .bg-slideshow img {
+      position: absolute;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(.4,0,.2,1);
+    }
+    .bg-slideshow img.active {
+      opacity: 1;
+      z-index: 1;
+    }
+    .bg-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.55);
+      z-index: 0;
+    }
+    nav {
+      background: #111a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 2;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.8);
+    }
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #ff0080; }
+    section {
+      padding: 120px 20px 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      position: relative;
+    }
+    h2 { color: #ff0080; margin-bottom: 20px; text-align: center; }
+    .testi-list {
+      max-width: 700px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      z-index: 1;
+      position: relative;
+    }
+    .testi-item {
+      background: #111;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(255,0,128,0.08);
+      padding: 24px;
+      font-size: 1.1em;
+      color: #fff;
+      position: relative;
+    }
+    .testi-item::before {
+      content: "“";
+      font-size: 2em;
+      color: #ff0080;
+      position: absolute;
+      left: 16px;
+      top: 10px;
+    }
+    .testi-author {
+      margin-top: 12px;
+      font-weight: bold;
+      color: #ff0080;
+      text-align: right;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #000a;
+      margin-top: 50px;
+      color: #888;
+      z-index: 1;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bg-slideshow">
+    <img src="1000171891.jpeg" alt="bg1">
+    <img src="1000172231.webp" alt="bg2">
+    <img src="1000173670.webp" alt="bg3">
+    <img src="1000173672.webp" alt="bg4">
+    <img src="1000173673.webp" alt="bg5">
+    <img src="1000173674.webp" alt="bg6">
+    <img src="1000173675.webp" alt="bg7">
+    <img src="1000173676.webp" alt="bg8">
+    <!-- Tambah gambar lain jika mau -->
+  </div>
+  <script>
+    // Slideshow animasi elegan
+    const slides = document.querySelectorAll('#bg-slideshow img');
+    let idx = 0;
+    function showSlide(i) {
+      slides.forEach((img, j) => {
+        img.classList.toggle('active', j === i);
+      });
+    }
+    showSlide(idx);
+    setInterval(() => {
+      idx = (idx + 1) % slides.length;
+      showSlide(idx);
+    }, 4000); // Ganti gambar tiap 4 detik
+  </script>
+  <div class="bg-overlay"></div>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="about.html">Tentang</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="testimoni.html">Testimoni</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+  <section>
+    <h2>Testimoni</h2>
+    <div class="testi-list">
+      <div class="testi-item">
+        Farhan selalu profesional dan hasil fotonya keren banget!
+        <div class="testi-author">- Rina, Klien</div>
+      </div>
+      <div class="testi-item">
+        Gaya modeling Farhan unik dan inspiratif. Recommended!
+        <div class="testi-author">- Dimas, Fotografer</div>
+      </div>
+      <div class="testi-item">
+        Kerja sama sama Farhan selalu menyenangkan dan hasilnya memuaskan.
+        <div class="testi-author">- Sari, Brand Manager</div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <p>© 2025 Farhan Fauzi Amir Balfas | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
